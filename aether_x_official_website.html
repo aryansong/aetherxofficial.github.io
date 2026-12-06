@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="AETHER X — an upcoming realistic open-world action adventure set in Los Aether.">
+<title>AETHER X — Official Game Website</title>
+<style>
+:root{--bg:#0b0c0f;--panel:#15171b;--panel2:#1d2025;--gold:#c8a45d;--gold2:#e4c887;--white:#f5f3ee;--muted:#a9a9a5;--line:rgba(200,164,93,.3)}
+*{box-sizing:border-box;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--white);font-family:Arial,Helvetica,sans-serif;line-height:1.6}
+a{color:inherit;text-decoration:none}
+header{position:sticky;top:0;z-index:20;background:rgba(8,9,11,.94);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.nav{max-width:1200px;margin:auto;padding:14px 22px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.logo{font-size:26px;font-weight:900;letter-spacing:1px;color:#fff;font-style:italic;white-space:nowrap} .logo span{color:var(--gold)}
+nav{display:flex;gap:17px;align-items:center;flex-wrap:wrap;justify-content:flex-end}
+nav a{font-size:12px;color:#ddd;transition:.2s} nav a:hover{color:var(--gold2)}
+.menu{display:none;background:none;border:1px solid var(--line);color:white;padding:8px 11px;border-radius:7px}
+.hero{min-height:590px;display:grid;place-items:center;text-align:center;padding:90px 20px;position:relative;overflow:hidden;background:
+linear-gradient(180deg,rgba(4,5,8,.18),rgba(4,5,8,.55) 45%,#0b0c0f 100%),
+radial-gradient(ellipse at 50% 25%,rgba(190,133,65,.25),transparent 48%),
+linear-gradient(130deg,#242a35,#514036 45%,#171b25)}
+.hero:before{content:"";position:absolute;inset:0;background:
+linear-gradient(90deg,rgba(0,0,0,.38),transparent 45%,rgba(0,0,0,.35)),
+repeating-linear-gradient(110deg,transparent 0 80px,rgba(255,255,255,.025) 81px 83px);
+pointer-events:none}
+.hero-inner{position:relative;max-width:900px}
+.eyebrow{color:var(--gold2);letter-spacing:4px;text-transform:uppercase;font-size:12px;font-weight:bold}
+h1{font-size:clamp(58px,11vw,112px);line-height:1;margin:15px 0;color:#f4f1e9;letter-spacing:-4px;text-shadow:0 5px 30px #000}
+h1 span{color:var(--gold)}
+.tagline{letter-spacing:3px;color:#e8e5dd;font-weight:bold;font-size:14px}
+.hero p{color:#d2d0ca;max-width:650px;margin:18px auto 28px}
+.btn{display:inline-block;border:1px solid var(--gold);padding:11px 22px;border-radius:4px;color:var(--gold2);font-weight:bold;letter-spacing:1px;font-size:12px}
+.btn:hover{background:var(--gold);color:#111}
+section{max-width:1160px;margin:auto;padding:76px 22px;scroll-margin-top:80px}
+.section-head{margin-bottom:28px} .kicker{color:var(--gold);font-size:11px;letter-spacing:3px;text-transform:uppercase;font-weight:bold}
+h2{font-size:clamp(28px,4vw,42px);line-height:1.1;margin:7px 0 12px}
+.lead{color:var(--muted);max-width:760px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+.panel{background:linear-gradient(145deg,var(--panel2),var(--panel));border:1px solid rgba(255,255,255,.07);border-radius:12px;padding:25px}
+.about-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:25px;align-items:stretch}
+.city-art{min-height:280px;border-radius:12px;border:1px solid var(--line);background:
+linear-gradient(180deg,rgba(10,12,16,.05),rgba(10,12,16,.55)),
+radial-gradient(ellipse at 70% 25%,#d39a58 0,transparent 25%),
+linear-gradient(155deg,#6e5960 0%,#263347 45%,#111722 100%);
+position:relative;overflow:hidden;display:flex;align-items:end;padding:25px}
+.city-art:before{content:"LOS AETHER";font-size:clamp(28px,5vw,52px);font-weight:900;letter-spacing:3px;color:rgba(255,255,255,.82);text-shadow:0 3px 15px #000}
+.feature-list{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:20px}
+.feature{padding:13px;background:#101216;border-left:2px solid var(--gold);border-radius:4px;color:#ddd;font-size:13px}
+.feature b{display:block;color:var(--gold2);font-size:11px;letter-spacing:1px;margin-bottom:3px}
+.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:15px}
+.character{padding:0;overflow:hidden}
+.portrait{height:220px;background:linear-gradient(145deg,#333,#141414);display:grid;place-items:center;color:var(--gold);font-size:44px;font-weight:900}
+.character-body{padding:17px}
+.character h3{margin:0 0 4px;font-size:17px} .role{color:var(--gold);font-size:10px;letter-spacing:2px;text-transform:uppercase;font-weight:bold}
+.character p,.small{font-size:13px;color:var(--muted);margin:8px 0 0}
+.gangs{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}
+.gang{background:var(--panel);border:1px solid rgba(255,255,255,.08);padding:20px;border-radius:10px}
+.gang h3{margin:0;color:var(--gold2)} .gang p{font-size:13px;color:var(--muted)}
+.map-box{min-height:250px;border:1px solid var(--line);border-radius:12px;background:
+linear-gradient(35deg,transparent 48%,rgba(200,164,93,.14) 49%,rgba(200,164,93,.14) 50%,transparent 51%),
+linear-gradient(145deg,#20252b,#11151a);display:grid;place-items:center;text-align:center;padding:25px}
+.map-box strong{font-size:32px;letter-spacing:3px;color:var(--gold2)}
+.updates{display:flex;gap:15px;align-items:flex-start;border-bottom:1px solid rgba(255,255,255,.08);padding:16px 0}
+.dot{width:9px;height:9px;background:var(--gold);border-radius:50%;margin-top:8px;flex:none}
+.founders{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.founder{display:flex;gap:17px;align-items:center;background:var(--panel);border:1px solid var(--line);padding:16px;border-radius:10px}
+.founder img,.founder-placeholder{width:94px;height:94px;object-fit:cover;border-radius:8px;border:1px solid var(--gold)} .founder-placeholder{display:grid;place-items:center;flex:none;background:linear-gradient(145deg,#34302a,#171719);color:var(--gold2);font-weight:900;font-size:25px;letter-spacing:1px}
+.founder h3{margin:0;font-size:17px} .founder .role{display:block;margin-top:3px}
+footer{border-top:1px solid var(--line);padding:28px 22px;text-align:center;color:var(--muted);font-size:12px}
+footer strong{color:var(--gold2);letter-spacing:2px}
+@media(max-width:850px){nav{gap:10px}nav a{font-size:11px}.cards{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:650px){
+ .nav{padding:12px 16px}.menu{display:block}nav{display:none;position:absolute;top:58px;left:0;right:0;background:#0b0c0f;padding:15px 20px;border-bottom:1px solid var(--line);grid-template-columns:1fr 1fr;gap:14px}nav.open{display:grid}
+ .hero{min-height:520px}.grid,.about-grid,.founders{grid-template-columns:1fr}.feature-list{grid-template-columns:1fr 1fr}.cards{grid-template-columns:1fr 1fr}.portrait{height:170px}section{padding:55px 17px}
+}
+@media(max-width:390px){.cards{grid-template-columns:1fr}.feature-list{grid-template-columns:1fr}.founder img,.founder-placeholder{width:78px;height:78px}}
+</style>
+</head>
+<body>
+<header>
+ <div class="nav">
+  <a class="logo" href="#home">AETHER <span>X</span></a>
+  <button class="menu" onclick="document.querySelector('nav').classList.toggle('open')">MENU ☰</button>
+  <nav>
+   <a href="#home">Home</a><a href="#about">About the Game</a><a href="#story">Story</a>
+   <a href="#characters">Characters</a><a href="#gangs">Gangs</a><a href="#features">Features</a>
+   <a href="#world">World Map</a><a href="#updates">Development Updates</a><a href="#creators">About the Creators</a>
+  </nav>
+ </div>
+</header>
+<main>
+<div class="hero" id="home">
+ <div class="hero-inner">
+  <div class="eyebrow">A new open-world experience</div>
+  <h1>AETHER <span>X</span></h1>
+  <div class="tagline">OPEN WORLD&nbsp; • &nbsp;ACTION&nbsp; • &nbsp;ADVENTURE</div>
+  <p>Enter Los Aether — a city of ambition, friendship, rivalries and dangerous secrets. Your choices shape the journey.</p>
+  <a class="btn" href="#about">DISCOVER THE GAME</a>
+ </div>
+</div>
+
+<section id="about">
+ <div class="about-grid">
+  <div><div class="section-head"><div class="kicker">01 / About the game</div><h2>A city with a life of its own.</h2></div>
+   <p class="lead">AETHER X is a planned realistic 3D open-world action-adventure game set in the fictional American city of Los Aether. Explore the city, meet its people, build friendships and face powerful rivals.</p>
+   <div class="city-art"></div>
+  </div>
+  <div class="panel" id="features"><div class="kicker">02 / Game features</div><h2>Explore. Drive. Discover.</h2>
+   <div class="feature-list">
+    <div class="feature"><b>OPEN WORLD</b>10 × 10 km planned map</div>
+    <div class="feature"><b>REALISTIC 3D</b>Visuals designed for immersion</div>
+    <div class="feature"><b>CAMERA</b>First-person & third-person</div>
+    <div class="feature"><b>WORLD</b>Day and night cycle</div>
+    <div class="feature"><b>VEHICLES</b>Cars, bikes and more planned</div>
+    <div class="feature"><b>CITY LIFE</b>NPCs, shops and traffic</div>
+    <div class="feature"><b>MISSIONS</b>Story and side activities</div>
+    <div class="feature"><b>POLICE</b>Wanted and pursuit system planned</div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section id="story">
+ <div class="section-head"><div class="kicker">03 / Story</div><h2>Three friends. One city. Countless choices.</h2>
+ <p class="lead">Rokde, Alex and Shree (Cheery) are three friends whose lives become tangled with the powerful people and rival groups of Los Aether. As their journey unfolds, loyalty, trust and difficult choices will shape their story.</p></div>
+ <div class="panel"><p class="lead">The story is in development. More missions, twists and character details will be revealed as the game takes shape.</p></div>
+</section>
+
+<section id="characters">
+ <div class="section-head"><div class="kicker">04 / Characters</div><h2>Meet the key players.</h2><p class="lead">The current core cast and character roles for AETHER X.</p></div>
+ <div class="cards">
+  <article class="panel character"><div class="portrait">R</div><div class="character-body"><h3>ROKDE (ANSH)</h3><span class="role">Main Hero</span><p>The central hero of AETHER X and one of the three close friends.</p></div></article>
+  <article class="panel character"><div class="portrait">A</div><div class="character-body"><h3>ALEX</h3><span class="role">Best Friend</span><p>One of the three friends sharing the journey through Los Aether.</p></div></article>
+  <article class="panel character"><div class="portrait">S</div><div class="character-body"><h3>SHREE (CHEERY)</h3><span class="role">Best Friend</span><p>The third member of the close-knit trio.</p></div></article>
+  <article class="panel character"><div class="portrait">LG</div><div class="character-body"><h3>LEO GALANTA</h3><span class="role">Powerful Mafia Boss</span><p>A wealthy and influential enemy with a powerful empire.</p></div></article>
+ </div>
+</section>
+
+<section id="gangs">
+ <div class="section-head"><div class="kicker">05 / Gangs</div><h2>Power has many sides.</h2><p class="lead">Rival groups shape the city’s underworld. These names and details are part of the current game concept.</p></div>
+ <div class="gangs">
+  <div class="gang"><h3>ROKDE GANG</h3><p>A wealthy, influential group with its own security and fighters.</p></div>
+  <div class="gang"><h3>LEO GALANTA'S EMPIRE</h3><p>A major rival power with deep resources and loyal people.</p></div>
+  <div class="gang"><h3>OTHER CITY GANGS</h3><p>More groups, leaders and alliances will be introduced during development.</p></div>
+ </div>
+</section>
+
+<section id="world">
+ <div class="section-head"><div class="kicker">06 / World map</div><h2>Welcome to Los Aether.</h2><p class="lead">A fictional American city planned as a 10 × 10 km open world. Downtown is the first playable development area.</p></div>
+ <div class="map-box"><div><strong>LOS AETHER</strong><p class="lead">Downtown • City districts • Countryside — world layout in development</p></div></div>
+</section>
+
+<section id="updates">
+ <div class="section-head"><div class="kicker">07 / Development updates</div><h2>Building the world, step by step.</h2></div>
+ <div class="updates"><span class="dot"></span><div><b>Concept and world planning</b><div class="small">Los Aether, the core trio, rival powers and game direction established.</div></div></div>
+ <div class="updates"><span class="dot"></span><div><b>First playable area: Downtown</b><div class="small">Planned first prototype environment.</div></div></div>
+ <div class="updates"><span class="dot"></span><div><b>Prototype development</b><div class="small">Movement, camera, vehicles and city systems are planned next.</div></div></div>
+ <p class="small">This page shares the current concept; it does not imply that the game is already playable or released.</p>
+</section>
+
+<section id="creators">
+ <div class="section-head"><div class="kicker">08 / About the creators</div><h2>The people behind AETHER X.</h2><p class="lead">Meet the co-founders building the vision for this original game.</p></div>
+ <div class="founders">
+  <div class="founder"><div class="founder-placeholder" aria-label="Aryan Moraskar photo coming soon">AM</div><div><h3>ARYAN MORASKAR</h3><span class="role">Co-founder & Creator</span><p class="small">Part of the team bringing the AETHER X world to life.</p></div></div>
+  <div class="founder"><div class="founder-placeholder" aria-label="Ansh Rokde photo coming soon">AR</div><div><h3>ANSH ROKDE</h3><span class="role">Co-founder & Creator</span><p class="small">Main hero inspiration and co-creator of AETHER X.</p></div></div>
+ </div>
+</section>
+</main>
+<footer><strong>AETHER X</strong><p>OPEN WORLD • ACTION • ADVENTURE</p>© 2026 AETHER X. An original game concept in development.</footer>
+<script>
+document.querySelectorAll('nav a').forEach(a=>a.addEventListener('click',()=>document.querySelector('nav').classList.remove('open')));
+</script>
+</body>
+</html>
